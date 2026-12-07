@@ -20,19 +20,64 @@ const art = $('#art');
 const env = $('#env');
 const hint = $('#scrollHint');
 
+const root = document.documentElement;
+const audio = $('#bgm');
+const gate = $('#gate');
+const BGM_KEY = 'hbd-bgm';
+let bgmWanted = true;
+try { bgmWanted = localStorage.getItem(BGM_KEY) !== 'off'; } catch (e) { /* noop */ }
+audio.volume = 0.5;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
 function startIntro() {
   if (cover.classList.contains('is-in')) return;
   requestAnimationFrame(() => cover.classList.add('is-in'));
 }
-(function waitForCover() {
-  const imgs = [...cover.querySelectorAll('img')];
-  const decoded = imgs.map((img) =>
-    (img.decode ? img.decode() : Promise.resolve()).catch(() => {})
-  );
-  const fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
-  Promise.all([...decoded, fonts]).then(startIntro);
-  setTimeout(startIntro, 2500); // 느린 네트워크에서도 너무 오래 기다리지 않게
+
+// 표지 그림·글꼴 준비 (느린 네트워크에서도 2.5초 넘게 기다리지 않음)
+const coverReady = Promise.race([
+  Promise.all([
+    ...[...cover.querySelectorAll('img')].map((img) =>
+      (img.decode ? img.decode() : Promise.resolve()).catch(() => {})),
+    document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve(),
+  ]),
+  wait(2500),
+]);
+
+/* ---------- 0. 입장 : 음악과 표지 효과를 같은 순간에 시작 ---------- */
+let entered = false;
+function enter() {
+  if (entered) return;
+  entered = true;
+  window.scrollTo(0, 0);
+  gate.classList.add('is-open');
+  setTimeout(() => root.classList.remove('gated'), 500);
+  startIntro();
+}
+// 음악이 실제로 나오기 시작하면 바로 입장 (버퍼링이 길면 최대 ms만 기다림)
+function playAndEnter(ms) {
+  const p = (bgmWanted && audio.play()) || Promise.resolve();
+  return Promise.race([p.then(() => 'playing'), wait(ms).then(() => 'slow')])
+    .catch((err) => (err && err.name === 'NotAllowedError' ? 'blocked' : 'error'));
+}
+
+(async function autoEnter() {
+  await coverReady;
+  if (entered) return;
+  if (!root.classList.contains('gated')) { enter(); return; } // BGM 꺼 둔 사람
+  // 1) 자동재생 시도 → 되면 음악과 함께 바로 시작
+  const r = await playAndEnter(1500);
+  if (r !== 'blocked') { await coverReady; enter(); }
+  // 2) 휴대폰이 소리 자동재생을 막으면 입장 화면에서 한 번 눌러서 시작
 })();
+
+$('#gateBtn').addEventListener('click', () => {
+  if (entered) return;
+  // 누른 순간 재생 시작 (이 터치가 있어야 휴대폰에서 소리가 남)
+  playAndEnter(900).then(() => coverReady).then(enter);
+});
 
 /* ---------- 2. 표지 : 스크롤하면 편지봉투가 내려감 ---------- */
 // 봉투 윗선 = 일러스트 높이의 63.284% 지점 (PSD 2301 / 3636)
@@ -224,12 +269,7 @@ $('#cakeHit').addEventListener('click', () => {
 /* ---------- 7. BGM (노래 파일만 재생) ---------- */
 // bgm/bgm.mp3 를 넣으면 재생돼요. 파일이 없으면 BGM 버튼이 숨겨져요.
 (function bgm() {
-  const audio = $('#bgm');
   const btn = $('#bgmBtn');
-  const KEY = 'hbd-bgm';
-  let wantOn = true;
-  try { wantOn = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* noop */ }
-  audio.volume = 0.5;
 
   const setUI = (on) => {
     btn.classList.toggle('is-on', on);
@@ -237,7 +277,7 @@ $('#cakeHit').addEventListener('click', () => {
     btn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
     $('.bgm-btn__state', btn).textContent = on ? 'ON' : 'OFF';
   };
-  const save = () => { try { localStorage.setItem(KEY, wantOn ? 'on' : 'off'); } catch (e) { /* noop */ } };
+  const save = () => { try { localStorage.setItem(BGM_KEY, bgmWanted ? 'on' : 'off'); } catch (e) { /* noop */ } };
   const play = () => audio.play().catch(() => setUI(false));
 
   audio.addEventListener('loadedmetadata', () => { btn.hidden = false; });
@@ -245,18 +285,17 @@ $('#cakeHit').addEventListener('click', () => {
   audio.addEventListener('play', () => setUI(true));
   audio.addEventListener('pause', () => setUI(false));
 
-  // 모바일은 소리 자동재생을 막아서, 첫 터치 때 재생 시작
-  if (wantOn) play();
+  // 혹시 입장 때 재생이 안 됐으면, 입장 후 첫 터치 때 한 번 더 시도
   const EVENTS = ['pointerup', 'touchend', 'click', 'keydown'];
   const firstTouch = (e) => {
-    if (btn.contains(e.target)) return;
+    if (!entered || btn.contains(e.target)) return;
     EVENTS.forEach((t) => window.removeEventListener(t, firstTouch, true));
-    if (wantOn && audio.paused) play();
+    if (bgmWanted && audio.paused) play();
   };
   EVENTS.forEach((t) => window.addEventListener(t, firstTouch, true));
 
   btn.addEventListener('click', () => {
-    if (audio.paused) { wantOn = true; play(); } else { wantOn = false; audio.pause(); }
+    if (audio.paused) { bgmWanted = true; play(); } else { bgmWanted = false; audio.pause(); }
     save();
   });
 
@@ -264,7 +303,7 @@ $('#cakeHit').addEventListener('click', () => {
   let resume = false;
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { if (!audio.paused) { audio.pause(); resume = true; } }
-    else if (resume && wantOn) { resume = false; play(); }
+    else if (resume && bgmWanted && entered) { resume = false; play(); }
   });
 })();
 

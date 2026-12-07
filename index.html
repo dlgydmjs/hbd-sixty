@@ -11,13 +11,34 @@
   <meta property="og:description" content="2027. 1. 9 (토) 저녁 6시 · 더그랜드롯데 서울 라세느">
   <link rel="preload" href="fonts/Ownglyph_meetme-Rg.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>(function (d) {
+    d.classList.add('js');
+    try { if (localStorage.getItem('hbd-bgm') === 'off') return; } catch (e) {}
+    d.classList.add('gated'); // 입장 화면 보이기 (BGM을 꺼 둔 사람은 바로 입장)
+  })(document.documentElement);</script>
 </head>
 <body>
   <!-- 손그림 테두리용 SVG 필터 -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
   </svg>
+
+  <!-- 입장 화면 : 자동재생이 되면 저절로 열리고, 휴대폰이 소리 자동재생을 막으면 한 번 눌러서 입장
+       → 음악과 표지 효과가 같은 순간에 시작 -->
+  <div class="gate" id="gate">
+    <button class="gate__open" id="gateBtn" type="button" aria-label="초대장 열기 (배경음악과 함께 시작)">
+      <img class="gate__ribbon" src="assets/ribbon.webp" alt="" width="789" height="197">
+      <svg class="gate__env" viewBox="0 0 120 90" aria-hidden="true">
+        <path d="M8 16 C30 13, 90 12, 112 15 C114 38, 113 62, 111 81 C80 83, 40 84, 9 82 C7 60, 6 36, 8 16Z" fill="#FFF0BB" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M10 81 C26 67, 38 59, 48 51 M110 80 C94 67, 82 58, 72 50" fill="none" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M9 17 C30 36, 45 48, 60 54 C76 47, 92 34, 111 16" fill="#FFE59A" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="gate__heart" d="M60 67 C50 59, 46 53, 50 47.5 C53.5 43.5, 58.5 45, 60 49.5 C61.5 45, 66.5 43.5, 70 47.5 C74 53, 70 59, 60 67Z" fill="#F379B6" stroke="#2b2b2b" stroke-width="2.4" stroke-linejoin="round"/>
+      </svg>
+      <span class="gate__msg">연선이네 환갑잔치<br>초대장이 도착했어요!</span>
+      <span class="gate__cta">눌러서 열어보기 <span aria-hidden="true">♪</span></span>
+      <span class="gate__note">음악과 함께 열려요</span>
+    </button>
+  </div>
 
   <main class="page">
 
@@ -129,7 +150,7 @@
   </main>
 
   <!-- BGM : 모차르트 피아노 소나타 16번 K.545 1악장 (Musopen 연주, 퍼블릭 도메인 · Wikimedia Commons) -->
-  <audio id="bgm" src="bgm/bgm.mp3" loop preload="metadata"></audio>
+  <audio id="bgm" src="bgm/bgm.mp3" loop preload="auto"></audio>
   <button class="bgm-btn" id="bgmBtn" type="button" aria-pressed="false" aria-label="배경음악 켜기" hidden>
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.5" cy="17.5" rx="2.8" ry="2.3" fill="currentColor"/><ellipse cx="16.5" cy="15.5" rx="2.8" ry="2.3" fill="currentColor"/></svg>
     <span class="bgm-btn__label">BGM</span>
