@@ -463,10 +463,3 @@ em { font-style: normal; }
   .paper__body p { font-size: 17px; }
 }
 
-/* 움직임 줄이기 설정 존중 */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .pop, .js .reveal, .scroll-hint { opacity: 1 !important; transform: none !important; }
-  .js .hl, .js .waves { clip-path: none !important; }
-  .js .scribble, .cal__grid .ring { stroke-dashoffset: 0 !important; }
-}

@@ -13,7 +13,6 @@ const CONFIG = {
 /* ========================================================= */
 
 const $ = (s, el = document) => el.querySelector(s);
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- 1. 표지 : 진입 애니메이션 ---------- */
 const cover = $('#cover');
@@ -88,7 +87,7 @@ function sizeCanvas() {
 }
 function burst(x, y) {
   sizeCanvas();
-  const n = reduceMotion ? 0 : 70;
+  const n = 70;
   for (let i = 0; i < n; i++) {
     const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
     const v = 5 + Math.random() * 8;
@@ -161,7 +160,7 @@ $('#cakeHit').addEventListener('click', () => {
     groups.set(parent, i + 1);
     el.style.transitionDelay = `${Math.min(i, 5) * 0.12}s`;
   });
-  if (!('IntersectionObserver' in window) || reduceMotion) {
+  if (!('IntersectionObserver' in window)) {
     items.forEach((el) => el.classList.add('is-shown'));
     return;
   }
