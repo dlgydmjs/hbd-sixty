@@ -66,14 +66,11 @@ function playAndEnter(ms) {
     .catch((err) => (err && err.name === 'NotAllowedError' ? 'blocked' : 'error'));
 }
 
+// BGM을 꺼 둔 사람만 바로 입장.
+// 나머지는 봉투를 눌러야만 열림 (예전엔 자동재생 응답이 늦으면 저절로 넘어가 버렸음)
 (async function autoEnter() {
   await coverReady;
-  if (entered) return;
-  if (!root.classList.contains('gated')) { enter(); return; } // BGM 꺼 둔 사람
-  // 1) 자동재생 시도 → 되면 음악과 함께 바로 시작
-  const r = await playAndEnter(1500);
-  if (r !== 'blocked') { await coverReady; enter(); }
-  // 2) 휴대폰이 소리 자동재생을 막으면 입장 화면에서 한 번 눌러서 시작
+  if (!entered && !root.classList.contains('gated')) enter();
 })();
 
 $('#gateBtn').addEventListener('click', () => {
