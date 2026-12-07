@@ -300,10 +300,10 @@ em { font-style: normal; }
   rotate: -5deg;
   line-height: 0;
 }
-.late img { flex: none; display: block; width: 80px; height: auto; margin-top: 18px; }
+.late img { flex: none; display: block; width: 66px; height: auto; margin-top: 16px; }
 .late__arrow {
   flex: none;
-  width: 34px; height: auto;
+  width: 30px; height: auto;
   fill: none; stroke: var(--red); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
 }
 .is-shown .late { animation: wiggle 2.8s ease-in-out 1.2s infinite; }
@@ -493,8 +493,8 @@ em { font-style: normal; }
 
 /* 아주 좁은 화면 (갤럭시 폴드 커버 등) */
 @media (max-width: 374px) {
-  .late img { width: 72px; }
-  .late__arrow { width: 28px; }
+  .late img { width: 60px; }
+  .late__arrow { width: 26px; }
 }
 @media (max-width: 340px) {
   .when__line { font-size: 25px; }

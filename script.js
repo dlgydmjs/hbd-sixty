@@ -82,10 +82,10 @@ $('#gateBtn').addEventListener('click', () => {
   playAndEnter(900).then(() => coverReady).then(enter);
 });
 
-/* ---------- 2. 표지 : 스크롤하면 편지봉투가 내려감 ---------- */
+/* ---------- 2. 표지 : 편지봉투 자리 (케이크와 붙어 있게 고정) ---------- */
 // 봉투 윗선 = 일러스트 높이의 63.284% 지점 (PSD 2301 / 3636)
 const ENV_TOP_RATIO = 2301 / 3636;
-const ENV_SHRINK = 0.30;     // 봉투가 보이는 높이를 30% 줄임
+const ENV_SHRINK = 0;        // 0 = 스크롤해도 봉투가 케이크에 붙어 있음 (0.3이면 30% 내려감)
 const SCROLL_RANGE = 0.38;   // 화면 높이의 38%만 스크롤하면 끝까지 내려감
 let envH = 0;
 let range = 1;
