@@ -158,22 +158,26 @@ em { font-style: normal; }
 }
 .cake-hit:focus-visible { outline: 3px dashed var(--pink); outline-offset: 4px; }
 
-/* '아래로 내리기' : 케이크 아래 ~ 초대하는 글 사이 빈자리 한가운데에 고정
+/* '아래로 내리기' : 케이크 아래(봉투 꼭짓점) ~ 초대하는 글 사이 빈자리에 고정
    (표지 안에 붙어 있어서 스크롤하면 표지와 함께 위로 사라짐)
-   3131 / 2048 = 케이크 맨 아래 위치 (일러스트 기준) */
+   3131 / 2048 = 케이크·봉투 꼭짓점 맨 아래 위치 (일러스트 기준)
+   위 여백 : 아래 여백 = 1 : 2 → 한가운데보다 살짝 위.
+   위 여백은 최소 22px라서 화면이 짧아도 꼭짓점에 닿지 않음 */
 .scroll-hint {
   position: absolute;
   z-index: 3;
   left: 0; right: 0;
   top: calc(var(--pad-top) + min(100vw, 480px) * 1.52881);
   bottom: 0;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  display: flex; flex-direction: column; align-items: center;
   font-size: 20px; line-height: 1.2;
   white-space: nowrap;
   color: #8a6d2a;
   opacity: 0;
   pointer-events: none;
 }
+.scroll-hint::before { content: ''; flex: 1 1 0; min-height: 22px; }
+.scroll-hint::after  { content: ''; flex: 2 1 0; }
 .is-in .scroll-hint { opacity: 1; animation: fadeIn .6s ease 1.9s both; }
 .scroll-hint svg { animation: bounce 1.2s ease-in-out infinite; }
 
