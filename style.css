@@ -284,27 +284,26 @@ em { font-style: normal; }
 .handtitle--place { margin-top: 54px; }
 .handtitle--place img { width: 98px; }
 
-.when {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 4px;
-}
-.when__date { text-align: center; }
+.when { text-align: center; }
 .when__line { font-size: 28px; line-height: 1.4; letter-spacing: .02em; white-space: nowrap; }
-/* 지각자 벌칙 : 일시 오른쪽에 작게, 빨간 화살표 꼬리표와 함께 */
+.when__time { position: relative; display: inline-block; }
+/* 지각자 벌칙 : '저녁 6시' 바로 오른쪽, 돼지꼬리 화살표와 함께 (일시 가운데 정렬은 그대로) */
 .late {
-  position: relative;
-  flex: none;
-  width: 88px;
-  margin-top: 34px;
-  padding-left: 10px;
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  margin-left: 6px;
+  translate: 0 -38%;
   rotate: -5deg;
+  line-height: 0;
 }
-.late img { display: block; width: 100%; height: auto; }
+.late img { flex: none; display: block; width: 80px; height: auto; margin-top: 18px; }
 .late__arrow {
-  position: absolute; left: -12px; top: -16px;
-  width: 30px; height: 24px;
+  flex: none;
+  width: 34px; height: auto;
   fill: none; stroke: var(--red); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
 }
 .is-shown .late { animation: wiggle 2.8s ease-in-out 1.2s infinite; }
@@ -494,11 +493,11 @@ em { font-style: normal; }
 
 /* 아주 좁은 화면 (갤럭시 폴드 커버 등) */
 @media (max-width: 374px) {
-  .when__line { font-size: 25px; }
-  .late { width: 78px; }
+  .late img { width: 72px; }
+  .late__arrow { width: 28px; }
 }
 @media (max-width: 340px) {
-  .when__line { font-size: 23px; }
+  .when__line { font-size: 25px; }
   .paper { padding: 42px 16px 30px; }
   .paper__body p { font-size: 17px; }
 }
