@@ -292,7 +292,7 @@ em { font-style: normal; }
 .when { text-align: center; }
 .when__line { font-size: 28px; line-height: 1.4; letter-spacing: .02em; white-space: nowrap; }
 .when__time { position: relative; display: inline-block; }
-/* 지각자 벌칙 : '저녁 6시' 바로 오른쪽, 돼지꼬리 화살표와 함께 (일시 가운데 정렬은 그대로) */
+/* 지각자 벌칙 : '저녁 5시' 바로 오른쪽, 돼지꼬리 화살표와 함께 (일시 가운데 정렬은 그대로) */
 .late {
   position: absolute;
   left: 100%;
