@@ -16,11 +16,11 @@
   --sky: #A9DDF3;
   --red: #E8505B;
   --naver: #03C75A;
-  --pad-top: calc(clamp(22px, 5.2vh, 54px) + env(safe-area-inset-top, 0px));
+  --pad-top: calc(clamp(22px, 5.2vh, 54px) * .6 - min(2.11vw, 10.1px) + env(safe-area-inset-top, 0px)); /* 리본 위 여백 40% 축소 */
   color-scheme: light;
 }
 @supports (height: 1svh) {
-  :root { --pad-top: calc(clamp(22px, 5.2svh, 54px) + env(safe-area-inset-top, 0px)); }
+  :root { --pad-top: calc(clamp(22px, 5.2svh, 54px) * .6 - min(2.11vw, 10.1px) + env(safe-area-inset-top, 0px)); }
 }
 
 * { box-sizing: border-box; }
@@ -162,7 +162,7 @@ em { font-style: normal; }
   position: absolute;
   z-index: 3;
   left: 50%;
-  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(40px + env(safe-area-inset-bottom, 0px));
   translate: -50% 0;
   display: flex; flex-direction: column; align-items: center;
   font-size: 20px; line-height: 1.2;
