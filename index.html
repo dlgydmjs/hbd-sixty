@@ -122,15 +122,22 @@
       </div>
     </section>
 
+    <!-- BGM : 히사이시 조 공식 유튜브 채널 영상 (퍼가기 허용) -->
+    <section class="music" aria-labelledby="musicTitle">
+      <div class="music__card reveal">
+        <p class="music__title" id="musicTitle">오늘의 BGM <span aria-hidden="true">♪</span></p>
+        <p class="music__song">기쿠지로의 여름 · Joe Hisaishi 「Summer」</p>
+        <div class="music__player"><div id="ytPlayer"></div></div>
+      </div>
+    </section>
+
     <footer class="foot">
       <p>2027. 1. 9</p>
       <p>연선이네 환갑잔치 <span class="mgb">많관부</span></p>
     </footer>
   </main>
 
-  <!-- BGM : bgm/bgm.mp3 파일을 넣으면 재생돼요. 파일이 없으면 버튼이 숨겨져요 -->
-  <audio id="bgm" src="bgm/bgm.mp3" loop preload="auto"></audio>
-  <button class="bgm-btn" id="bgmBtn" type="button" aria-pressed="false" aria-label="배경음악 켜기" hidden>
+  <button class="bgm-btn" id="bgmBtn" type="button" aria-pressed="false" aria-label="배경음악 켜기">
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.5" cy="17.5" rx="2.8" ry="2.3" fill="currentColor"/><ellipse cx="16.5" cy="15.5" rx="2.8" ry="2.3" fill="currentColor"/></svg>
     <span class="bgm-btn__label">BGM</span>
     <span class="bgm-btn__state">OFF</span>

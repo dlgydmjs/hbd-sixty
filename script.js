@@ -222,48 +222,85 @@ $('#cakeHit').addEventListener('click', () => {
   }
 })();
 
-/* ---------- 7. BGM ---------- */
+/* ---------- 7. BGM (유튜브 공식 영상) ---------- */
 (function bgm() {
-  const audio = $('#bgm');
+  const VIDEO_ID = 'd926ZOS84VA';   // Joe Hisaishi - Summer (Official Short Film), Joe Hisaishi Official 채널
   const btn = $('#bgmBtn');
   const KEY = 'hbd-bgm';
   let wantOn = true;
   try { wantOn = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* noop */ }
-  audio.volume = 0.5;
+  let player = null;
+  let ready = false;
+  let playing = false;
+  let pendingPlay = false;
 
   const setUI = (on) => {
+    playing = on;
     btn.classList.toggle('is-on', on);
     btn.setAttribute('aria-pressed', String(on));
     btn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
     $('.bgm-btn__state', btn).textContent = on ? 'ON' : 'OFF';
   };
   const save = () => { try { localStorage.setItem(KEY, wantOn ? 'on' : 'off'); } catch (e) { /* noop */ } };
-  const play = () => audio.play().then(() => setUI(true), () => setUI(false));
 
-  // 음원 파일이 있을 때만 버튼을 보여 줌
-  audio.addEventListener('loadedmetadata', () => { btn.hidden = false; });
-  audio.addEventListener('error', () => { btn.hidden = true; });
-  audio.addEventListener('pause', () => setUI(false));
-  audio.addEventListener('play', () => setUI(true));
+  const play = (fromButton) => {
+    if (!ready) { pendingPlay = true; return; }
+    player.setVolume(60);
+    player.playVideo();
+    // 일부 기기(아이폰 등)는 플레이어를 직접 눌러야 소리가 나서, 안 되면 안내
+    if (fromButton) {
+      setTimeout(() => {
+        if (!playing) {
+          $('.music').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          toast('아래 플레이어의 ▶ 를 눌러 주세요');
+        }
+      }, 1500);
+    }
+  };
+
+  window.onYouTubeIframeAPIReady = () => {
+    player = new YT.Player('ytPlayer', {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: VIDEO_ID,
+      playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: VIDEO_ID },
+      events: {
+        onReady: () => {
+          ready = true;
+          if (pendingPlay && wantOn) play(false);
+        },
+        onStateChange: (e) => {
+          if (e.data === YT.PlayerState.PLAYING) setUI(true);
+          else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) setUI(false);
+        },
+      },
+    });
+  };
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.async = true;
+  document.head.appendChild(s);
 
   // 모바일은 소리 자동재생을 막아서, 첫 터치 때 재생 시작
-  if (wantOn) play();
+  const EVENTS = ['pointerup', 'touchend', 'click', 'keydown'];
   const firstTouch = (e) => {
     if (btn.contains(e.target)) return;
-    ['pointerup', 'touchend', 'click', 'keydown'].forEach((t) => window.removeEventListener(t, firstTouch, true));
-    if (wantOn && audio.paused) play();
+    EVENTS.forEach((t) => window.removeEventListener(t, firstTouch, true));
+    if (wantOn && !playing) play(false);
   };
-  ['pointerup', 'touchend', 'click', 'keydown'].forEach((t) => window.addEventListener(t, firstTouch, true));
+  EVENTS.forEach((t) => window.addEventListener(t, firstTouch, true));
 
   btn.addEventListener('click', () => {
-    if (audio.paused) { wantOn = true; play(); } else { wantOn = false; audio.pause(); }
+    if (playing) { wantOn = false; if (player) player.pauseVideo(); setUI(false); }
+    else { wantOn = true; play(true); }
     save();
   });
 
   // 다른 앱으로 나가면 멈추고, 돌아오면 다시 재생
+  let resume = false;
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { if (!audio.paused) { audio.pause(); audio._resume = true; } }
-    else if (audio._resume && wantOn) { audio._resume = false; play(); }
+    if (!player || !ready) return;
+    if (document.hidden) { if (playing) { player.pauseVideo(); resume = true; } }
+    else if (resume && wantOn) { resume = false; player.playVideo(); }
   });
 })();
 
