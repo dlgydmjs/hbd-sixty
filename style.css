@@ -158,9 +158,9 @@ em { font-style: normal; }
 }
 .cake-hit:focus-visible { outline: 3px dashed var(--pink); outline-offset: 4px; }
 
-.scroll-hint {
-  position: absolute;
-  z-index: 3;
+.scroll-hint {               /* 스크롤해도 화면 아래에 계속 보임 */
+  position: fixed;
+  z-index: 30;
   left: 50%;
   bottom: calc(40px + env(safe-area-inset-bottom, 0px));
   translate: -50% 0;
@@ -168,10 +168,13 @@ em { font-style: normal; }
   font-size: 20px; line-height: 1.2;
   white-space: nowrap;
   color: #8a6d2a;
+  text-shadow: 0 0 4px #fffdef, 0 0 8px #fffdef;   /* 글 위에 겹쳐도 읽히게 */
   opacity: 0;
   pointer-events: none;
+  transition: opacity .35s ease;
 }
-.is-in .scroll-hint { animation: fadeIn .6s ease 1.9s both; }
+.is-in .scroll-hint { opacity: 1; animation: fadeIn .6s ease 1.9s both; }
+.is-in .scroll-hint.is-end { opacity: 0; }   /* 맨 아래(하단 정보)까지 오면 숨김 */
 .scroll-hint svg { animation: bounce 1.2s ease-in-out infinite; }
 
 @keyframes popUp {

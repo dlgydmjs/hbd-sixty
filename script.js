@@ -105,7 +105,6 @@ function updateEnvelope() {
   const p = Math.min(Math.max(window.scrollY / range, 0), 1);
   const eased = 1 - (1 - p) * (1 - p);
   env.style.transform = `translate3d(0, ${(eased * ENV_SHRINK * envH).toFixed(1)}px, 0)`;
-  if (cover.classList.contains('is-in')) hint.style.opacity = String(Math.max(0, 1 - p * 2.2));
 }
 window.addEventListener('scroll', () => {
   if (!ticking) { ticking = true; requestAnimationFrame(updateEnvelope); }
@@ -115,8 +114,13 @@ window.addEventListener('orientationchange', () => setTimeout(layoutEnvelope, 25
 window.addEventListener('load', layoutEnvelope);
 layoutEnvelope();
 cover.addEventListener('animationend', (e) => {
-  if (e.target === hint) { hint.style.animation = 'none'; updateEnvelope(); }
+  if (e.target === hint) hint.style.animation = 'none';
 });
+// '아래로 내리기'는 계속 보이다가, 맨 아래 하단 정보가 보이면 숨김
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => hint.classList.toggle('is-end', e.isIntersecting))
+    .observe($('.foot'));
+}
 
 /* ---------- 3. 케이크 누르면 촛불 끄고 꽃가루 ---------- */
 const flame = $('#flame');
