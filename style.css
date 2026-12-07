@@ -26,8 +26,9 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { margin: 0; padding: 0; }
+html { background: var(--env); }   /* 사파리 아래 주소창 줄이 봉투 색으로 이어지게 */
 body {
-  background: #F7EFC8;
+  background: var(--env);
   color: var(--ink);
   font-family: "Meetme", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   font-size: 18px;
@@ -284,16 +285,19 @@ em { font-style: normal; }
 .handtitle--place img { width: 98px; }
 
 .when {
-  position: relative;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
 }
-.when__line { font-size: 28px; line-height: 1.4; letter-spacing: .02em; }
-/* 지각자 벌칙 : 일시 옆에 작게 (가운데 정렬은 그대로 유지) */
+.when__date { text-align: center; }
+.when__line { font-size: 28px; line-height: 1.4; letter-spacing: .02em; white-space: nowrap; }
+/* 지각자 벌칙 : 일시 오른쪽에 작게, 빨간 화살표 꼬리표와 함께 */
 .late {
-  position: absolute;
-  left: calc(50% + 98px);
-  top: 46px;
-  width: 92px;
+  position: relative;
+  flex: none;
+  width: 88px;
+  margin-top: 34px;
   padding-left: 10px;
   rotate: -5deg;
 }
@@ -485,30 +489,16 @@ em { font-style: normal; }
   width: 100%; height: 100%;
   pointer-events: none;
   z-index: 50;
+  display: none;    /* 꽃가루 터질 때만 보임 */
 }
-.toast {
-  position: fixed;
-  left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px));
-  translate: -50% 20px;
-  z-index: 60;
-  padding: 10px 18px;
-  background: var(--ink); color: #fff;
-  font-size: 16px;
-  border-radius: 14px 10px 14px 10px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .25s, translate .25s;
-}
-.toast.is-on { opacity: 1; translate: -50% 0; }
 
 /* 아주 좁은 화면 (갤럭시 폴드 커버 등) */
-/* 일시 옆에 벌칙 문구가 들어갈 자리가 없으면 아래로 */
-@media (max-width: 404px) {
-  .late { position: relative; left: auto; top: auto; width: 112px; margin: 10px auto 0; padding-left: 0; }
-  .late__arrow { display: none; }
+@media (max-width: 374px) {
+  .when__line { font-size: 25px; }
+  .late { width: 78px; }
 }
 @media (max-width: 340px) {
-  .when__line { font-size: 26px; }
+  .when__line { font-size: 23px; }
   .paper { padding: 42px 16px 30px; }
   .paper__body p { font-size: 17px; }
 }

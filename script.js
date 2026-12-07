@@ -6,7 +6,8 @@ const CONFIG = {
 
   venue: {
     name: '더그랜드롯데 서울 라세느',                 // 2026.8.14 롯데호텔 서울 → 더그랜드롯데 서울
-    address: '서울 중구 을지로 30 더그랜드롯데 서울',  // 비우면 주소·복사 버튼이 숨겨져요
+    address: '서울 중구 을지로 30 더그랜드롯데 서울',  // 비우면 주소가 숨겨져요
+    mapQuery: '더그랜드롯데 서울 라세느',             // '지도 보기'를 누르면 네이버 지도에서 이 이름으로 검색
   },
 };
 
@@ -53,7 +54,9 @@ function enter() {
   entered = true;
   window.scrollTo(0, 0);
   gate.classList.add('is-open');
-  setTimeout(() => root.classList.remove('gated'), 500);
+  // 아이폰 사파리는 화면 끝에 붙은 고정 요소 색으로 아래 주소창 줄을 칠해서,
+  // 입장 화면(아이보리)을 완전히 없애야 봉투 색이 그대로 이어짐
+  setTimeout(() => { root.classList.remove('gated'); gate.remove(); }, 500);
   startIntro();
 }
 // 음악이 실제로 나오기 시작하면 바로 입장 (버퍼링이 길면 최대 ms만 기다림)
@@ -131,6 +134,7 @@ function sizeCanvas() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 function burst(x, y) {
+  canvas.style.display = 'block';
   sizeCanvas();
   const n = 70;
   for (let i = 0; i < n; i++) {
@@ -181,7 +185,7 @@ function tick() {
     ctx.restore();
   }
   rafId = pieces.length ? requestAnimationFrame(tick) : null;
-  if (!rafId) ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!rafId) { ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.style.display = 'none'; }
 }
 $('#cakeHit').addEventListener('click', () => {
   const r = flame.getBoundingClientRect();
@@ -260,10 +264,11 @@ $('#cakeHit').addEventListener('click', () => {
     const addr = $('#venueAddr');
     addr.textContent = v.address;
     addr.hidden = false;
-    const copy = $('#copyAddr');
-    copy.hidden = false;
-    copy.addEventListener('click', () => copyText(v.address));
   }
+  // 네이버 지도 (휴대폰에선 네이버 지도 앱/모바일 웹으로 열림)
+  const map = $('#mapLink');
+  map.href = `https://map.naver.com/p/search/${encodeURIComponent(v.mapQuery || v.name)}`;
+  map.hidden = false;
 })();
 
 /* ---------- 7. BGM (노래 파일만 재생) ---------- */
@@ -306,33 +311,3 @@ $('#cakeHit').addEventListener('click', () => {
     else if (resume && bgmWanted && entered) { resume = false; play(); }
   });
 })();
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-function toast(msg) {
-  const t = $('#toast');
-  t.textContent = msg;
-  t.classList.add('is-on');
-  clearTimeout(t._t);
-  t._t = setTimeout(() => t.classList.remove('is-on'), 1800);
-}
-function copyText(text) {
-  const done = () => toast('주소를 복사했어요!');
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(done, () => legacyCopy(text, done));
-  } else {
-    legacyCopy(text, done);
-  }
-}
-function legacyCopy(text, done) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.setAttribute('readonly', '');
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); done(); } catch (e) { /* noop */ }
-  ta.remove();
-}

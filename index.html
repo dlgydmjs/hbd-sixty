@@ -117,8 +117,10 @@
       <h2 class="handtitle reveal"><img src="assets/txt-date.webp" alt="날짜" width="344" height="157" loading="lazy"></h2>
 
       <div class="when reveal">
-        <p class="when__line">2027. 1. 9</p>
-        <p class="when__line">토요일 저녁 6시</p>
+        <div class="when__date">
+          <p class="when__line">2027. 1. 9</p>
+          <p class="when__line">토요일 저녁 6시</p>
+        </div>
         <div class="late" aria-label="늦게 오면 생일선물 2개 주기! ㅋㅋㅋ">
           <svg class="late__arrow" viewBox="0 0 40 30" aria-hidden="true"><path d="M37 4 C26 4, 14 10, 6 22 M6 22 L5 12 M6 22 L15 19"/></svg>
           <img src="assets/txt-late.webp" alt="" width="411" height="141" loading="lazy">
@@ -139,7 +141,7 @@
       </div>
 
       <div class="btns reveal">
-        <button class="btn" id="copyAddr" type="button" hidden>주소 복사</button>
+        <a class="btn" id="mapLink" href="#" target="_blank" rel="noopener" hidden>지도 보기</a>
       </div>
     </section>
 
@@ -158,7 +160,6 @@
   </button>
 
   <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
