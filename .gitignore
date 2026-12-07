@@ -1,0 +1,6 @@
+*.psd
+*.zip
+screenshots/
+.claude/
+.DS_Store
+assets/layout.json

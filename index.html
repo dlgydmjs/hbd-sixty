@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFDEF">
+  <meta name="format-detection" content="telephone=no">
+  <title>연선이네 환갑잔치에 놀러와~!</title>
+  <meta name="description" content="2027년 1월 9일 토요일 저녁 6시, 연선이네 환갑잔치에 초대합니다.">
+  <meta property="og:title" content="연선이네 환갑잔치에 놀러와~!">
+  <meta property="og:description" content="2027. 1. 9 (토) 저녁 6시 · 롯데호텔 서울 라세느">
+  <link rel="preload" href="fonts/Ownglyph_meetme-Rg.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <!-- 손그림 테두리용 SVG 필터 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  </svg>
+
+  <main class="page">
+
+    <!-- ───────── 섹션 1 : 표지 ───────── -->
+    <section class="cover" id="cover" aria-label="표지">
+      <!-- 편지봉투 (스크롤하면 아래로 내려감) -->
+      <div class="env" id="env" aria-hidden="true">
+        <img src="assets/envelope.webp" alt="" width="1434" height="934" decoding="async">
+        <div class="env__fill"></div>
+      </div>
+
+      <div class="art" id="art">
+        <img class="p squiggle" src="assets/bg-squiggles.webp" alt="" style="left:8.154%;top:4.895%;width:82.568%">
+        <img class="p cake" id="cake" src="assets/cake.webp" alt="3단 생일 케이크" style="left:23.145%;top:36.909%;width:51.221%">
+        <img class="p candle" src="assets/candle.webp" alt="" style="left:56.543%;top:37.486%;width:6.445%">
+        <img class="p flame" id="flame" src="assets/flame.webp" alt="" style="left:60.742%;top:34.956%;width:3.320%">
+
+        <!-- 인물 드로잉 : 진입 후 등장 -->
+        <img class="p pop person person--mom" src="assets/person-mom.webp" alt="두 팔 벌린 연선이" style="left:43.018%;top:36.964%;width:13.672%">
+        <img class="p pop person person--left" src="assets/people-left.webp" alt="" style="left:23.438%;top:46.672%;width:11.475%">
+        <img class="p pop person person--right" src="assets/people-right.webp" alt="" style="left:64.941%;top:46.122%;width:8.496%">
+
+        <img class="p ribbon" src="assets/ribbon.webp" alt="HAPPY BIRTHDAY" style="left:22.461%;top:2.970%;width:55.029%">
+        <img class="p dots" src="assets/dots.webp" alt="" style="left:3.809%;top:1.045%;width:91.846%">
+
+        <!-- 말풍선 : 진입 후 등장 -->
+        <img class="p pop bubble bubble--left" src="assets/bubble-left.webp" alt="사랑하는 연선이" style="left:10.938%;top:42.244%;width:19.385%">
+        <img class="p pop bubble bubble--right" src="assets/bubble-right.webp" alt="생파 초대" style="left:71.973%;top:42.877%;width:10.400%">
+
+        <h1 class="title">
+          <span class="sr">연선이네 환갑잔치에 놀러와~!</span>
+          <img class="p hl hl--1" src="assets/hl-1.webp" alt="" style="left:18.848%;top:11.001%;width:53.125%">
+          <img class="p hl hl--2" src="assets/hl-2.webp" alt="" style="left:24.072%;top:18.344%;width:51.465%">
+          <img class="p hl hl--3" src="assets/hl-3.webp" alt="" style="left:27.588%;top:25.990%;width:43.213%">
+          <img class="p waves" src="assets/title-waves.webp" alt="" style="left:28.027%;top:16.199%;width:47.803%">
+          <img class="p tline tline--1" src="assets/title-1.webp" alt="" style="left:31.445%;top:12.046%;width:37.793%">
+          <img class="p tline tline--2" src="assets/title-2.webp" alt="" style="left:27.246%;top:19.444%;width:45.947%">
+          <img class="p tline tline--3" src="assets/title-3.webp" alt="" style="left:31.250%;top:28.163%;width:37.744%">
+        </h1>
+
+        <button class="cake-hit" id="cakeHit" type="button" aria-label="케이크 누르면 축하 꽃가루"></button>
+      </div>
+
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+        <span>편지 열어보기</span>
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 9 C8 12, 10 14, 12 16 C14 14, 16 12, 19 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </section>
+
+    <!-- ───────── 섹션 2 : 초대하는 글 ───────── -->
+    <section class="letter" aria-labelledby="letterTitle">
+      <article class="paper reveal">
+        <span class="tape tape--l" aria-hidden="true"></span>
+        <span class="tape tape--r" aria-hidden="true"></span>
+
+        <p class="paper__kicker reveal">To. 소중한 당신께</p>
+        <h2 class="paper__title reveal" id="letterTitle">
+          초대합니다
+          <svg class="scribble" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C30 3, 50 14, 78 8 S130 4, 150 9 S185 12, 197 6" /></svg>
+        </h2>
+
+        <!-- TODO: 원고 받으면 아래 문단 교체 (지금은 임시 문구) -->
+        <div class="paper__body">
+          <p class="reveal">우리 연선이가 어느덧<br><em>예순 번째 생일</em>을 맞이했어요!</p>
+          <p class="reveal">늘 곁에서 웃음과 정을 나눠 준<br>고마운 분들과 따뜻한 밥 한 끼 나누며<br>작은 잔치를 열려고 해요.</p>
+          <p class="reveal">바쁘시더라도 잠깐 들러<br>같이 웃고, 맛있게 먹고,<br>축하 한마디 건네 주시면<br>더없이 기쁠 거예요 :)</p>
+        </div>
+
+        <p class="paper__sign reveal">연선이네 가족 드림 <span aria-hidden="true">♥</span></p>
+      </article>
+    </section>
+
+    <!-- ───────── 섹션 3 : 날짜 · 장소 ───────── -->
+    <section class="info" aria-label="날짜와 장소">
+
+      <h2 class="handtitle reveal"><img src="assets/txt-date.webp" alt="날짜" width="344" height="157" loading="lazy"></h2>
+
+      <div class="when reveal">
+        <div class="when__main">
+          <p class="when__date">2027. 1. 9</p>
+          <p class="when__time">토요일 <em>저녁 6시</em></p>
+        </div>
+        <div class="late" aria-label="늦게 오면 생일선물 2개 주기! ㅋㅋㅋ">
+          <svg class="late__arrow" viewBox="0 0 40 30" aria-hidden="true"><path d="M37 4 C26 4, 14 10, 6 22 M6 22 L5 12 M6 22 L15 19"/></svg>
+          <img src="assets/txt-late.webp" alt="" width="411" height="141" loading="lazy">
+        </div>
+      </div>
+
+      <div class="cal reveal" aria-label="2027년 1월 달력">
+        <div class="cal__head"><span>2027</span><strong>January</strong></div>
+        <div class="cal__grid" id="calGrid"></div>
+        <p class="cal__dday" id="dday"></p>
+      </div>
+
+      <h2 class="handtitle handtitle--place reveal"><img src="assets/txt-place.webp" alt="장소" width="258" height="169" loading="lazy"></h2>
+
+      <div class="where reveal">
+        <p class="where__name" id="venueName"></p>
+        <p class="where__addr" id="venueAddr" hidden></p>
+      </div>
+
+      <div class="map reveal">
+        <div class="map__canvas" id="naverMap" role="region" aria-label="네이버 지도"></div>
+        <div class="map__fallback" id="mapFallback">
+          <svg viewBox="0 0 64 80" width="46" height="58" aria-hidden="true"><path d="M32 76 C20 58, 8 46, 8 30 A24 24 0 0 1 56 30 C56 46, 44 58, 32 76 Z" fill="#F38FC0" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="30" r="9" fill="#FFF9A3" stroke="#2b2b2b" stroke-width="3"/></svg>
+          <p>지도는 곧 붙여 둘게요!<br><small>아래 버튼으로 네이버 지도를 열 수 있어요</small></p>
+        </div>
+      </div>
+
+      <div class="btns reveal">
+        <a class="btn btn--green" id="naverLink" href="#" target="_blank" rel="noopener">네이버 지도로 보기</a>
+        <button class="btn" id="copyAddr" type="button" hidden>주소 복사</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>2027. 1. 9 · 연선이네 환갑잔치</p>
+      <p class="foot__credit">font · 온글잎 밑미 (밑미 × 보이저엑스)</p>
+    </footer>
+  </main>
+
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
