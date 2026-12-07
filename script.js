@@ -7,7 +7,7 @@ const CONFIG = {
   venue: {
     name: '더그랜드롯데 서울 라세느',                 // 2026.8.14 롯데호텔 서울 → 더그랜드롯데 서울
     address: '서울 중구 을지로 30 더그랜드롯데 서울',  // 비우면 주소가 숨겨져요
-    mapQuery: '더그랜드롯데 서울 라세느',             // '지도 보기'를 누르면 네이버 지도에서 이 이름으로 검색
+    mapUrl: 'https://naver.me/5vJT3qbN',            // '지도 보기' 버튼 → 네이버 지도 롯데호텔
   },
 };
 
@@ -267,7 +267,7 @@ $('#cakeHit').addEventListener('click', () => {
   }
   // 네이버 지도 (휴대폰에선 네이버 지도 앱/모바일 웹으로 열림)
   const map = $('#mapLink');
-  map.href = `https://map.naver.com/p/search/${encodeURIComponent(v.mapQuery || v.name)}`;
+  map.href = v.mapUrl;
   map.hidden = false;
 })();
 
