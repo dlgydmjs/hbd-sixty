@@ -245,8 +245,9 @@ em { font-style: normal; }
   display: inline-block;
   margin: 4px 0 26px;
   font-weight: normal;
-  font-size: 34px;
+  font-size: clamp(26px, 8.2vw, 34px);
   line-height: 1.3;
+  white-space: nowrap;
 }
 .scribble {
   position: absolute; left: -6%; bottom: -10px;
@@ -262,7 +263,7 @@ em { font-style: normal; }
   background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%);
   padding: 0 2px;
 }
-.paper__sign { margin-top: 10px; font-size: 18px; text-align: right; }
+.paper__sign { margin-top: 10px; font-size: 18px; text-align: center; }
 .paper__sign span { color: var(--red); }
 
 /* ───────────── 섹션 3 : 날짜 · 장소 ───────────── */
@@ -300,7 +301,7 @@ em { font-style: normal; }
   rotate: -5deg;
   line-height: 0;
 }
-.late img { flex: none; display: block; width: 66px; height: auto; margin-top: 16px; }
+.late img { flex: none; display: block; width: 74px; height: auto; margin-top: 18px; }
 .late__arrow {
   flex: none;
   width: 30px; height: auto;
@@ -493,7 +494,7 @@ em { font-style: normal; }
 
 /* 아주 좁은 화면 (갤럭시 폴드 커버 등) */
 @media (max-width: 374px) {
-  .late img { width: 60px; }
+  .late img { width: 66px; }
   .late__arrow { width: 26px; }
 }
 @media (max-width: 340px) {

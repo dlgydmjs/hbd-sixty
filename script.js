@@ -251,7 +251,7 @@ $('#cakeHit').addEventListener('click', () => {
   const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const t1 = new Date(y, m, d.getDate());
   const diff = Math.round((t1 - t0) / 86400000);
-  $('#dday').innerHTML = diff > 0 ? `연선이 환갑잔치까지 <b>D-${diff}</b>`
+  $('#dday').innerHTML = diff > 0 ? `환갑잔치까지 <b>D-${diff}</b>`
     : diff === 0 ? '<b>오늘이 바로 그날!</b>'
     : '와 주셔서 고마웠어요 <b>♥</b>';
 })();
