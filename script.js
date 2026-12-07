@@ -1,20 +1,13 @@
 /* =========================================================
-   설정 — 장소/지도 정보는 여기만 고치면 됩니다
+   설정 — 날짜·장소 정보는 여기만 고치면 됩니다
    ========================================================= */
 const CONFIG = {
   eventDate: new Date(2027, 0, 9, 18, 0),   // 2027년 1월 9일(토) 저녁 6시
 
   venue: {
-    name: '롯데호텔 서울 라세느',              // 화면에 보이는 장소명 (공식 표기: 라세느 La Seine)
-    address: '서울 중구 을지로 30 롯데호텔 서울',  // 채우면 주소·복사 버튼이 나타나요
-    lat: 37.5651,                            // 지도 핀 위도  (롯데호텔 서울)
-    lng: 126.9810,                           // 지도 핀 경도
-    searchQuery: '롯데호텔 서울 라세느',        // '네이버 지도로 보기' 버튼 검색어
+    name: '더그랜드롯데 서울 라세느',                 // 2026.8.14 롯데호텔 서울 → 더그랜드롯데 서울
+    address: '서울 중구 을지로 30 더그랜드롯데 서울',  // 비우면 주소·복사 버튼이 숨겨져요
   },
-
-  // 네이버 클라우드 플랫폼 > Maps > Application 의 Client ID (ncpKeyId)
-  // 비워 두면 지도 대신 안내 카드가 보여요. 발급 시 실제 배포 도메인을 '웹 서비스 URL'에 등록해야 해요.
-  naverMapClientId: '',
 };
 
 /* ========================================================= */
@@ -210,12 +203,12 @@ $('#cakeHit').addEventListener('click', () => {
   const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const t1 = new Date(y, m, d.getDate());
   const diff = Math.round((t1 - t0) / 86400000);
-  $('#dday').innerHTML = diff > 0 ? `잔치까지 <b>D-${diff}</b>`
+  $('#dday').innerHTML = diff > 0 ? `연선이 환갑잔치까지 <b>D-${diff}</b>`
     : diff === 0 ? '<b>오늘이 바로 그날!</b>'
     : '와 주셔서 고마웠어요 <b>♥</b>';
 })();
 
-/* ---------- 6. 장소 & 네이버 지도 ---------- */
+/* ---------- 6. 장소 ---------- */
 (function place() {
   const v = CONFIG.venue;
   $('#venueName').textContent = v.name;
@@ -227,45 +220,51 @@ $('#cakeHit').addEventListener('click', () => {
     copy.hidden = false;
     copy.addEventListener('click', () => copyText(v.address));
   }
-  $('#naverLink').href = `https://map.naver.com/p/search/${encodeURIComponent(v.searchQuery || v.name)}`;
+})();
 
-  if (!CONFIG.naverMapClientId || v.lat == null || v.lng == null) return;
-  // 키 인증 실패(도메인 미등록 등) 시 안내 카드로 되돌림
-  window.navermap_authFailure = () => {
-    $('.map').classList.remove('has-map');
-    $('#naverMap').innerHTML = '';
+/* ---------- 7. BGM ---------- */
+(function bgm() {
+  const audio = $('#bgm');
+  const btn = $('#bgmBtn');
+  const KEY = 'hbd-bgm';
+  let wantOn = true;
+  try { wantOn = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* noop */ }
+  audio.volume = 0.5;
+
+  const setUI = (on) => {
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+    $('.bgm-btn__state', btn).textContent = on ? 'ON' : 'OFF';
   };
-  const s = document.createElement('script');
-  s.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(CONFIG.naverMapClientId)}`;
-  s.async = true;
-  s.onload = () => {
-    if (!window.naver || !naver.maps) return;
-    const pos = new naver.maps.LatLng(v.lat, v.lng);
-    const map = new naver.maps.Map('naverMap', {
-      center: pos,
-      zoom: 16,
-      draggable: false,          // 페이지 스크롤과 안 겹치게
-      pinchZoom: false,
-      scrollWheel: false,
-      keyboardShortcuts: false,
-      disableDoubleTapZoom: true,
-      disableDoubleClickZoom: true,
-      zoomControl: false,
-      mapDataControl: false,
-      scaleControl: false,
-      logoControl: true,
-    });
-    new naver.maps.Marker({
-      position: pos,
-      map,
-      icon: {
-        content: `<div class="map-pin">🎂 ${escapeHtml(v.name)}</div>`,
-        anchor: new naver.maps.Point(0, 0),
-      },
-    });
-    $('.map').classList.add('has-map');
+  const save = () => { try { localStorage.setItem(KEY, wantOn ? 'on' : 'off'); } catch (e) { /* noop */ } };
+  const play = () => audio.play().then(() => setUI(true), () => setUI(false));
+
+  // 음원 파일이 있을 때만 버튼을 보여 줌
+  audio.addEventListener('loadedmetadata', () => { btn.hidden = false; });
+  audio.addEventListener('error', () => { btn.hidden = true; });
+  audio.addEventListener('pause', () => setUI(false));
+  audio.addEventListener('play', () => setUI(true));
+
+  // 모바일은 소리 자동재생을 막아서, 첫 터치 때 재생 시작
+  if (wantOn) play();
+  const firstTouch = (e) => {
+    if (btn.contains(e.target)) return;
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach((t) => window.removeEventListener(t, firstTouch, true));
+    if (wantOn && audio.paused) play();
   };
-  document.head.appendChild(s);
+  ['pointerup', 'touchend', 'click', 'keydown'].forEach((t) => window.addEventListener(t, firstTouch, true));
+
+  btn.addEventListener('click', () => {
+    if (audio.paused) { wantOn = true; play(); } else { wantOn = false; audio.pause(); }
+    save();
+  });
+
+  // 다른 앱으로 나가면 멈추고, 돌아오면 다시 재생
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { if (!audio.paused) { audio.pause(); audio._resume = true; } }
+    else if (audio._resume && wantOn) { audio._resume = false; play(); }
+  });
 })();
 
 function escapeHtml(s) {

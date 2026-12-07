@@ -8,7 +8,7 @@
   <title>연선이네 환갑잔치에 놀러와~!</title>
   <meta name="description" content="2027년 1월 9일 토요일 저녁 6시, 연선이네 환갑잔치에 초대합니다.">
   <meta property="og:title" content="연선이네 환갑잔치에 놀러와~!">
-  <meta property="og:description" content="2027. 1. 9 (토) 저녁 6시 · 롯데호텔 서울 라세느">
+  <meta property="og:description" content="2027. 1. 9 (토) 저녁 6시 · 더그랜드롯데 서울 라세느">
   <link rel="preload" href="fonts/Ownglyph_meetme-Rg.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -96,10 +96,8 @@
       <h2 class="handtitle reveal"><img src="assets/txt-date.webp" alt="날짜" width="344" height="157" loading="lazy"></h2>
 
       <div class="when reveal">
-        <div class="when__main">
-          <p class="when__date">2027. 1. 9</p>
-          <p class="when__time">토요일 <em>저녁 6시</em></p>
-        </div>
+        <p class="when__line">2027. 1. 9</p>
+        <p class="when__line">토요일 저녁 6시</p>
         <div class="late" aria-label="늦게 오면 생일선물 2개 주기! ㅋㅋㅋ">
           <svg class="late__arrow" viewBox="0 0 40 30" aria-hidden="true"><path d="M37 4 C26 4, 14 10, 6 22 M6 22 L5 12 M6 22 L15 19"/></svg>
           <img src="assets/txt-late.webp" alt="" width="411" height="141" loading="lazy">
@@ -119,25 +117,24 @@
         <p class="where__addr" id="venueAddr" hidden></p>
       </div>
 
-      <div class="map reveal">
-        <div class="map__canvas" id="naverMap" role="region" aria-label="네이버 지도"></div>
-        <div class="map__fallback" id="mapFallback">
-          <svg viewBox="0 0 64 80" width="46" height="58" aria-hidden="true"><path d="M32 76 C20 58, 8 46, 8 30 A24 24 0 0 1 56 30 C56 46, 44 58, 32 76 Z" fill="#F38FC0" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="30" r="9" fill="#FFF9A3" stroke="#2b2b2b" stroke-width="3"/></svg>
-          <p>지도는 곧 붙여 둘게요!<br><small>아래 버튼으로 네이버 지도를 열 수 있어요</small></p>
-        </div>
-      </div>
-
       <div class="btns reveal">
-        <a class="btn btn--green" id="naverLink" href="#" target="_blank" rel="noopener">네이버 지도로 보기</a>
         <button class="btn" id="copyAddr" type="button" hidden>주소 복사</button>
       </div>
     </section>
 
     <footer class="foot">
-      <p>2027. 1. 9 · 연선이네 환갑잔치</p>
-      <p class="foot__credit">font · 온글잎 밑미 (밑미 × 보이저엑스)</p>
+      <p>2027. 1. 9</p>
+      <p>연선이네 환갑잔치 <span class="mgb">많관부</span></p>
     </footer>
   </main>
+
+  <!-- BGM : bgm/bgm.mp3 파일을 넣으면 재생돼요. 파일이 없으면 버튼이 숨겨져요 -->
+  <audio id="bgm" src="bgm/bgm.mp3" loop preload="auto"></audio>
+  <button class="bgm-btn" id="bgmBtn" type="button" aria-pressed="false" aria-label="배경음악 켜기" hidden>
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.5" cy="17.5" rx="2.8" ry="2.3" fill="currentColor"/><ellipse cx="16.5" cy="15.5" rx="2.8" ry="2.3" fill="currentColor"/></svg>
+    <span class="bgm-btn__label">BGM</span>
+    <span class="bgm-btn__state">OFF</span>
+  </button>
 
   <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
