@@ -162,10 +162,11 @@ em { font-style: normal; }
   position: absolute;
   z-index: 3;
   left: 50%;
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
   translate: -50% 0;
   display: flex; flex-direction: column; align-items: center;
-  font-size: 15px; line-height: 1.2;
+  font-size: 20px; line-height: 1.2;
+  white-space: nowrap;
   color: #8a6d2a;
   opacity: 0;
   pointer-events: none;
