@@ -116,11 +116,6 @@ layoutEnvelope();
 cover.addEventListener('animationend', (e) => {
   if (e.target === hint) hint.style.animation = 'none';
 });
-// '아래로 내리기'는 계속 보이다가, 맨 아래 하단 정보가 보이면 숨김
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(([e]) => hint.classList.toggle('is-end', e.isIntersecting))
-    .observe($('.foot'));
-}
 
 /* ---------- 3. 케이크 누르면 촛불 끄고 꽃가루 ---------- */
 const flame = $('#flame');
